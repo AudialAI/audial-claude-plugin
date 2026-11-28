@@ -1,8 +1,8 @@
 {
   "name": "audial",
   "displayName": "Audial",
-  "version": "0.5.0",
-  "description": "Stem splitting, song analysis with tags and timed lyrics, mastering, audio-to-MIDI, music generation, resynthesis to Vital or Serum 2 presets, and vocal synthesis with Audial's hosted engines.",
+  "version": "0.6.0",
+  "description": "Stem splitting, song analysis with tags and timed lyrics, mastering, audio-to-MIDI, sample packs, and resynthesis to Vital or Serum 2 presets, run on Audial's servers.",
   "icon": ".claude-plugin/icon.png",
   "author": {
     "name": "Audial",
@@ -22,24 +22,5 @@
     "stems",
     "mastering",
     "midi"
-  ],
-  "userConfig": {
-    "user_id": {
-      "type": "string",
-      "title": "Audial user id (optional)",
-      "description": "Leave empty. Only needed with an older API key that does not start with aud_."
-    },
-    "api_key": {
-      "type": "string",
-      "title": "Audial API key (optional)",
-      "description": "Leave empty to sign in through your browser the first time you use Audial.",
-      "sensitive": true
-    },
-    "results_dir": {
-      "type": "directory",
-      "title": "Results folder",
-      "description": "Where Audial writes stems, masters, MIDI and generated audio",
-      "default": "~/Audial"
-    }
-  }
+  ]
 }

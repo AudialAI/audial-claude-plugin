@@ -1,36 +1,40 @@
 # Audial
 
-[Audial](https://audialmusic.ai?utm_source=github&utm_medium=readme&utm_campaign=claude-plugin) is a Claude Code plugin that brings Audial's hosted audio tools into Claude as MCP tools and a routing skill. It gives Claude the ability to split stems, analyze tempo/key/loudness, find a song's sections, tempo and bars in about half a minute and add audio features, tags or timed lyrics to that analysis, master a mix, generate sample packs, convert audio to MIDI, generate or remix music, turn a one-shot sample into a Vital or Serum 2 synth preset, and sing lyrics in a reference voice, all powered by the Audial music model running on Audial's servers. Grab the companion plugins from the [downloads page](https://audialmusic.ai/downloads?utm_source=github&utm_medium=readme&utm_campaign=claude-plugin).
+[Audial](https://audialmusic.ai?utm_source=github&utm_medium=readme&utm_campaign=claude-plugin) is a Claude plugin that connects Claude to Audial's hosted audio tools and adds a skill that routes each request to the right one. It gives Claude the ability to split stems, analyze tempo, key and loudness, find a song's sections, tempo and bars in about half a minute and add audio features, tags or timed lyrics to that analysis, master a mix, make sample packs, convert audio to MIDI, and turn a one-shot sample into a Vital or Serum 2 synth preset. It works in Claude chat, Cowork and Claude Code.
 
-Audio and text you pass to a tool are uploaded to Audial's API (https://api.audialmusic.ai) over HTTPS and processed on Audial's servers; results are downloaded into your results folder. Adding features, tags, lyrics or a sample pack to an analysis uploads nothing more. When tagging, Audial's servers look up the track's title and artist in a public music database; that lookup gets the title and artist, never the audio. Some tools require an active Audial subscription.
+## How it works
+
+- The plugin connects Claude to Audial's hosted MCP server at `https://mcp.audialmusic.ai/claude/mcp`. Nothing is installed or run on your computer.
+- The first time you use an Audial tool, Claude asks you to sign in with your Audial account. Jobs run on that account and also appear in your dashboard at audialmusic.ai.
+- Give Claude a direct link to an audio file (not a web or streaming page). Audial downloads it, runs the job on its own servers and returns download links that work for 24 hours.
+
+Audio you give a tool is downloaded by Audial's servers over HTTPS and processed there; see the [privacy policy](https://www.audialmusic.ai/legal/privacy). Adding features, tags, lyrics or a sample pack to an analysis downloads nothing more. When tagging, Audial's servers look up the track's title and artist in a public music database; that lookup gets the title and artist, never the audio.
 
 ## Install
 
-Before this plugin is listed in the Claude directory, install it from its marketplace:
+From the Claude directory once the plugin is listed. Before that, in Claude Code:
 
 ```
 claude plugin marketplace add AudialAI/audial-claude-plugin
 claude plugin install audial@audial
 ```
 
-You will be asked for a results folder (defaults to `~/Audial`). Leave the user id and API
-key fields empty: the first time you use an Audial tool, a sign-in page opens in your browser,
-and once you approve it the tool carries on. Each connected computer is listed, and can be
-disconnected, under Apps & API Keys in your profile at audialmusic.ai.
+Then run `/mcp`, choose `audial` and sign in with your Audial account.
 
 ## Requirements
 
-- `uv`/`uvx` available on your `PATH` (the plugin runs `uvx audial-mcp`).
-- An Audial account with an active subscription (every tool except `list_results` calls the Audial API, which requires one).
+- An Audial account ([sign up](https://audialmusic.ai?utm_source=github&utm_medium=readme&utm_campaign=claude-plugin)). New accounts include a few free runs; more runs need an Audial subscription. Tempo and key readings never count as a run.
 
 ## What it adds
 
-- The `audial` MCP server (stem splitting, analysis, song sections with audio features,
-  tags and timed lyrics, mastering, sample packs, MIDI, music generation, resynthesis to Vital
-  or Serum 2 presets, vocal synthesis, and job listing). An analysis counts as one run, and
-  everything added to it (features, tags, lyrics, a sample pack) is included.
-- An `audial` skill that routes requests to the right tool and reports back where results
-  were written.
+- The `audial` MCP server connection: stem splitting, tempo and key, song sections with audio features, tags and timed lyrics, mastering, sample packs, MIDI, resynthesis to Vital or Serum 2 presets, and tools to check a job, your runs left, your account and the service status. An analysis counts as one run, and everything added to it (features, tags, lyrics, a sample pack) is included.
+- An `audial` skill that routes requests to the right tool and reports the download links.
+
+## Files on your computer
+
+Audial's hosted server can't read files on your computer. To work with local files in Claude Code, use the local Audial MCP server from [audial-mcp](https://github.com/AudialAI/audial-mcp) instead.
+
+Up to version 0.5.0 this plugin ran that local server; from 0.6.0 it connects to the hosted one, so after updating you sign in once with your Audial account.
 
 ---
 
