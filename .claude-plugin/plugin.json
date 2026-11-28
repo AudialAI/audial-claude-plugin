@@ -1,7 +1,7 @@
 {
   "name": "audial",
   "displayName": "Audial",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Stem splitting, song analysis with tags and timed lyrics, mastering, audio-to-MIDI, sample packs, and resynthesis to Vital or Serum 2 presets, run on Audial's servers.",
   "icon": ".claude-plugin/icon.png",
   "author": {
@@ -9,7 +9,7 @@
     "email": "contact@audialmusic.ai",
     "url": "https://audialmusic.ai"
   },
-  "homepage": "https://audialmusic.ai/resources/api-reference",
+  "homepage": "https://www.audialmusic.ai/integrations/mcp-server",
   "repository": "https://github.com/AudialAI/audial-claude-plugin",
   "documentationUrl": "https://www.audialmusic.ai/integrations/mcp-server",
   "supportUrl": "https://www.audialmusic.ai/resources/support",
