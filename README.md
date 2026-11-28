@@ -1,6 +1,6 @@
 # Audial
 
-[Audial](https://audialmusic.ai?utm_source=github&utm_medium=readme&utm_campaign=claude-plugin) is a Claude plugin that connects Claude to Audial's hosted audio tools and adds a skill that routes each request to the right one. It gives Claude the ability to split stems, analyze tempo, key and loudness, find a song's sections, tempo and bars in about half a minute and add audio features, tags or timed lyrics to that analysis, master a mix, make sample packs, convert audio to MIDI, and turn a one-shot sample into a Vital or Serum 2 synth preset. It works in Claude chat, Cowork and Claude Code.
+[Audial](https://audialmusic.ai?utm_source=github&utm_medium=readme&utm_campaign=claude-plugin) is a Claude plugin that connects Claude to Audial's hosted audio tools and adds a skill that routes each request to the right one. It gives Claude the ability to split stems, analyze tempo, key and loudness, find the sections, tempo and bars of a song or a loop of 30 s or less in about half a minute and add audio features, tags or timed lyrics to that analysis, master a mix, make sample packs from a finished track or a short loop, convert audio to MIDI, and turn a one-shot sample into a Vital or Serum 2 synth preset. It works in Claude chat, Cowork and Claude Code.
 
 ## How it works
 

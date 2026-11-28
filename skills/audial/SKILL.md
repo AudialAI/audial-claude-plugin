@@ -1,6 +1,6 @@
 ---
 name: audial
-description: Use when the user wants to split stems, find a song's tempo, key, sections, audio features, tags or lyrics, master a mix, make a sample pack, convert audio to MIDI, or turn a one-shot into a Vital or Serum 2 synth preset. Routes each request to the right Audial tool and explains results.
+description: Use when the user wants to split stems, find a song's tempo, key, sections, audio features, tags or lyrics, find a loop's tempo and bars, master a mix, make a sample pack, convert audio to MIDI, or turn a one-shot into a Vital or Serum 2 synth preset. Routes each request to the right Audial tool and explains results.
 ---
 
 # Audial tools
@@ -19,12 +19,12 @@ what each file is.
 |---|---|---|
 | separate vocals/drums/bass, "remove vocals", change tempo/key of stems | `stem_split` | `full_song_without_vocals` gives an instrumental |
 | a quick tempo or key reading | `analyze` | fastest; answer from `metadata` |
-| song sections, arrangement, bars | `segment` | about half a minute; keep the `analysis_id` it returns |
+| song sections, arrangement, bars; a loop's tempo and length in bars | `segment` | about half a minute; keep the `analysis_id` it returns. A clip of 30 s or less is a loop: one `LOOP` section, `structure` "loop"; under 1.5 s is refused |
 | energy, danceability, loudness, mode, key | `audio_features` | song and each section |
 | genre, mood, instruments, a written description of the track | `tag_audio` | |
 | lyrics, the words of a song, a transcription of the vocals | `get_lyrics` | timed lines |
 | louder/polished mix, "master this" | `master` | pass a reference track if they name one |
-| drum hits, loops, sample pack | `generate_samples` | |
+| drum hits, loops, sample pack | `generate_samples` | from a finished track or a short loop; a loop's pack adds drum loops under `drum_loops/` |
 | audio → MIDI, the notes of a part | `generate_midi` | |
 | synth patch from a sample | `sound2vital` | default; one isolated sound, not a loop; free Audial Synth plugin |
 | Serum / Serum 2 preset from a sample | `sound2serum` | one isolated sound, not a loop; opens in Xfer Serum 2, no plugin needed |
