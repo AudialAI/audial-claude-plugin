@@ -1,7 +1,7 @@
 {
   "name": "audial",
   "displayName": "Audial",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "description": "Stem splitting, song analysis with tags and timed lyrics, mastering, audio-to-MIDI, sample packs, and resynthesis to Vital or Serum 2 presets, run on Audial's servers.",
   "icon": ".claude-plugin/icon.png",
   "author": {
