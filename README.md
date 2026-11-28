@@ -6,9 +6,9 @@
 
 - The plugin connects Claude to Audial's hosted MCP server at `https://mcp.audialmusic.ai/claude/mcp`. Nothing is installed or run on your computer.
 - The first time you use an Audial tool, Claude asks you to sign in with your Audial account. Jobs run on that account and also appear in your dashboard at audialmusic.ai.
-- Give Claude a direct link to an audio file (not a web or streaming page). Audial downloads it, runs the job on its own servers and returns download links that work for 24 hours.
+- Attach a song, a stem or a single sound to the chat and ask in plain words. Audial runs the job on its own servers and returns download links that work for 24 hours. A direct link to an audio file works too (not a web or streaming page).
 
-Audio you give a tool is downloaded by Audial's servers over HTTPS and processed there; see the [privacy policy](https://www.audialmusic.ai/legal/privacy). Adding features, tags, lyrics or a sample pack to an analysis downloads nothing more. When tagging, Audial's servers look up the track's title and artist in a public music database; that lookup gets the title and artist, never the audio.
+Audio you attach or link is sent to Audial's servers over HTTPS and processed there; see the [privacy policy](https://www.audialmusic.ai/legal/privacy). Adding features, tags, lyrics or a sample pack to an analysis sends nothing more. When tagging, Audial's servers look up the track's title and artist in a public music database; that lookup gets the title and artist, never the audio.
 
 ## Install
 
@@ -32,7 +32,7 @@ Then run `/mcp`, choose `audial` and sign in with your Audial account.
 
 ## Files on your computer
 
-Audial's hosted server can't read files on your computer. To work with local files in Claude Code, use the local Audial MCP server from [audial-mcp](https://github.com/AudialAI/audial-mcp) instead.
+Attach the file to the chat; Claude uploads it to Audial for you. Files up to 100 MB: WAV, MP3, AIFF, FLAC, M4A, OGG or AAC audio, and MIDI. In Claude Code, which reads files by path, you can also use the local Audial MCP server from [audial-mcp](https://github.com/AudialAI/audial-mcp).
 
 Up to version 0.5.0 this plugin ran that local server; from 0.6.0 it connects to the hosted one, so after updating you sign in once with your Audial account.
 

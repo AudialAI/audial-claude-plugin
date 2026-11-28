@@ -5,12 +5,12 @@ description: Use when the user wants to split stems, find a song's tempo, key, s
 
 # Audial tools
 
-Audial's tools run on Audial's servers. Each tool takes the audio as `file_path`: a direct
-https link to the file itself, or a file the user attached when the app passes attachments to
-tools. Web pages and streaming links (YouTube, Spotify, SoundCloud pages) can't be used. Files
-up to 100 MB: WAV, MP3, AIFF, FLAC, M4A, OGG or AAC audio, and MIDI for melodies. Audial's
-servers can't read a path on the user's computer, so if the user gives one, ask for a link to
-the file instead.
+Audial's tools run on Audial's servers. Users usually attach the audio to the chat: upload
+it with `upload_file` and pass the `upload:` id it returns as `file_path`. A direct https link
+to the file itself works as `file_path` too. Web pages and streaming links (YouTube, Spotify,
+SoundCloud pages) can't be used. Files up to 100 MB: WAV, MP3, AIFF, FLAC, M4A, OGG or AAC
+audio, and MIDI for melodies. Audial's servers can't read a path on the user's computer, so if
+the user gives one, ask them to attach the file instead.
 
 Results come back as download links that work for 24 hours. Give the user every link, saying
 what each file is.
