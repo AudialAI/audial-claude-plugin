@@ -30,11 +30,11 @@ Then run `/mcp`, choose `audial` and sign in with your Audial account.
 - The `audial` MCP server connection: stem splitting, tempo and key, song sections with audio features, tags and timed lyrics, mastering, sample packs, MIDI, resynthesis to Vital or Serum 2 presets, and tools to check a job, your runs left, your account and the service status. An analysis counts as one run, and everything added to it (features, tags, lyrics, a sample pack) is included.
 - An `audial` skill that routes requests to the right tool and reports the download links.
 
-## Files on your computer
+## Your files
 
-Attach the file to the chat; Claude uploads it to Audial for you. Files up to 100 MB: WAV, MP3, AIFF, FLAC, M4A, OGG or AAC audio, and MIDI. In Claude Code, which reads files by path, you can also use the local Audial MCP server from [audial-mcp](https://github.com/AudialAI/audial-mcp).
+Attach the file to the chat; Claude uploads it to Audial for you. Where you can't attach one, give a direct https link to the audio file instead. Files up to 100 MB: WAV, MP3, AIFF, FLAC, M4A, OGG or AAC audio, and MIDI.
 
-Up to version 0.5.0 this plugin ran that local server; from 0.6.0 it connects to the hosted one, so after updating you sign in once with your Audial account.
+Since version 0.6.0 this plugin connects to Audial's hosted server, so after updating from an earlier version you sign in once with your Audial account.
 
 ---
 
