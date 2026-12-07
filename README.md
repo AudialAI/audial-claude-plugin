@@ -27,7 +27,7 @@ Then run `/mcp`, choose `audial` and sign in with your Audial account.
 
 ## What it adds
 
-- The `audial` MCP server connection: stem splitting, tempo and key, song sections with audio features, tags and timed lyrics, mastering, sample packs, MIDI, resynthesis to Vital or Serum 2 presets, and tools to check a job, your runs left, your account and the service status. An analysis counts as one run, and everything added to it (features, tags, lyrics, a sample pack) is included.
+- The `audial` MCP server connection: stem splitting, tempo and key, song sections with audio features, tags and timed lyrics, mastering, sample packs, MIDI, resynthesis to Vital or Serum 2 presets, and tools to check a job, your runs left, your account and the service status. Every job counts as one run except tempo and key readings. On the free runs an analysis and everything added to it (features, tags, lyrics, a sample pack) count once; on a subscription each add-on is its own credit. Mastering needs a reference track: a finished, mastered song in a similar style.
 - An `audial` skill that routes requests to the right tool and reports the download links.
 
 ## Your files
