@@ -23,7 +23,7 @@ what each file is.
 | energy, danceability, loudness, mode, key | `audio_features` | song and each section |
 | genre, mood, instruments, a written description of the track | `tag_audio` | |
 | lyrics, the words of a song, a transcription of the vocals | `get_lyrics` | timed lines |
-| louder/polished mix, "master this" | `master` | pass a reference track if they name one |
+| louder/polished mix, "master this" | `master` | needs a reference track (a finished, mastered song in a similar style): ask for one if they haven't given it |
 | drum hits, loops, sample pack | `generate_samples` | from a finished track or a short loop; a loop's pack adds drum loops under `drum_loops/` |
 | audio → MIDI, the notes of a part | `generate_midi` | |
 | synth patch from a sample | `sound2vital` | default; one isolated sound, not a loop; free Audial Synth plugin |
@@ -40,11 +40,11 @@ outlasts the call, the tool returns a `job_id`: tell the user it is still runnin
 
 `segment` returns an `analysis_id`. When the user then asks for features, tags, lyrics or a
 sample pack of the same track, pass that `analysis_id` to `audio_features`, `tag_audio`,
-`get_lyrics` or `generate_samples`: nothing is downloaded again and it does not count as another
-run. Without one, those tools take the file and run `segment` first. Tags, lyrics and sample
-packs need the track's stems, which Audial makes after each analysis, so right after a new one
-they wait a few minutes; say so if the user is waiting. If one of them fails or times out after
-analysing a file, its error gives the new `analysis_id`: retry with that, not with the file.
+`get_lyrics` or `generate_samples`: nothing is downloaded again. Without one, those tools take
+the file and run `segment` first. Tags, lyrics and sample packs need the track's stems, which
+Audial makes after each analysis, so right after a new one they wait a few minutes; say so if
+the user is waiting. If one of them fails or times out after analysing a file, its error gives
+the new `analysis_id`: retry with that, not with the file.
 
 `sound2vital` and `sound2serum` model one isolated sound: a single note, chord stab or hit,
 ideally 1-4 seconds and dry, 20 seconds at most. A loop, melody or drum pattern gives a poor
@@ -53,9 +53,10 @@ clue), say so before running it and suggest trimming it to one note. If a result
 says the match is weak, or the user says it sounds wrong, check whether the input was a single
 sound before anything else.
 
-An analysis counts as one run, and everything added to it with its `analysis_id` is included.
-Every other job counts as one run except `analyze`, which never counts, and a failed run does
-not count. New accounts get a few free runs, then need an Audial subscription. If a tool
+Every job counts as one run except `analyze`, which never counts. Each add-on on an analysis
+(features, tags, lyrics, a sample pack) counts as one run too. On a new account's free runs, an
+analysis and everything added to it count once. A call refused before the job starts does not
+count. New accounts get a few free runs, then need an Audial subscription. If a tool
 returns a subscription or limit message, relay it as it is and stop.
 
 The first time an Audial tool is used, the app asks the user to sign in with their Audial
