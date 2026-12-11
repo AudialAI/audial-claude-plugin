@@ -1,12 +1,11 @@
 {
   "name": "audial",
   "displayName": "Audial",
-  "version": "0.6.6",
+  "version": "0.6.7",
   "description": "Stem splitting, song analysis with tags and timed lyrics, mastering, audio-to-MIDI, sample packs, and resynthesis to Vital or Serum 2 presets, run on Audial's servers.",
   "icon": ".claude-plugin/icon.png",
   "author": {
     "name": "Audial",
-    "email": "contact@audialmusic.ai",
     "url": "https://audialmusic.ai"
   },
   "homepage": "https://www.audialmusic.ai/integrations/mcp-server#connect-chatgpt-claude",

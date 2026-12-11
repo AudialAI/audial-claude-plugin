@@ -5,15 +5,15 @@ description: Use when the user wants to split stems, find a song's tempo, key, s
 
 # Audial tools
 
-Audial's tools run on Audial's servers. Users usually attach the audio to the chat: upload
-it with `upload_file` and pass the `upload:` id it returns as `file_path`. A direct https link
-to the file itself works as `file_path` too. Web pages and streaming links (YouTube, Spotify,
-SoundCloud pages) can't be used. Files up to 100 MB: WAV, MP3, AIFF, FLAC, M4A, OGG or AAC
+Audial's tools run on Audial's servers. Users usually attach the audio to the chat: send
+it with `upload_file` and pass the id it returns as `file_path`. The direct web address of the
+audio file itself works as `file_path` too. Web pages and streaming pages (YouTube, Spotify,
+SoundCloud) can't be used. Files up to 100 MB: WAV, MP3, AIFF, FLAC, M4A, OGG or AAC
 audio, and MIDI for melodies. Audial's servers can't read a path on the user's computer, so if
 the user gives one, ask them to attach the file instead.
 
-Results come back as download links that work for 24 hours. Give the user every link, saying
-what each file is.
+Results come back as files that stay available for 24 hours. Give the user every file, saying
+what each one is.
 
 | User wants | Tool | Notes |
 |---|---|---|
@@ -24,7 +24,7 @@ what each file is.
 | genre, mood, instruments, a written description of the track | `tag_audio` | |
 | lyrics, the words of a song, a transcription of the vocals | `get_lyrics` | timed lines |
 | louder/polished mix, "master this" | `master` | needs a reference track (a finished, mastered song in a similar style): ask for one if they haven't given it |
-| drum hits, loops, sample pack | `generate_samples` | from a finished track or a short loop; a loop's pack adds drum loops under `drum_loops/` |
+| drum hits, loops, sample pack | `generate_samples` | from a finished track or a short loop; a loop's pack adds drum loops in a `drum_loops` folder |
 | audio → MIDI, the notes of a part | `generate_midi` | |
 | synth patch from a sample | `sound2vital` | default; one isolated sound, not a loop; free Audial Synth plugin |
 | Serum / Serum 2 preset from a sample | `sound2serum` | one isolated sound, not a loop; opens in Xfer Serum 2, no plugin needed |
@@ -40,7 +40,7 @@ outlasts the call, the tool returns a `job_id`: tell the user it is still runnin
 
 `segment` returns an `analysis_id`. When the user then asks for features, tags, lyrics or a
 sample pack of the same track, pass that `analysis_id` to `audio_features`, `tag_audio`,
-`get_lyrics` or `generate_samples`: nothing is downloaded again. Without one, those tools take
+`get_lyrics` or `generate_samples`: nothing is fetched again. Without one, those tools take
 the file and run `segment` first. Tags, lyrics and sample packs need the track's stems, which
 Audial makes after each analysis, so right after a new one they wait a few minutes; say so if
 the user is waiting. If one of them fails or times out after analysing a file, its error gives
@@ -60,4 +60,4 @@ count. New accounts get a few free runs, then need an Audial subscription. If a 
 returns a subscription or limit message, relay it as it is and stop.
 
 The first time an Audial tool is used, the app asks the user to sign in with their Audial
-account. Jobs run on that account and also appear in the user's dashboard at audialmusic.ai.
+account. Jobs run on that account and also appear in the user's Audial dashboard.
