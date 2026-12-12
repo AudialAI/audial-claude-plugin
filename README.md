@@ -10,13 +10,9 @@
 
 Audio you attach is sent to Audial's servers over an encrypted connection and processed there; see the [privacy policy](https://www.audialmusic.ai/legal/privacy). Adding features, tags, lyrics or a sample pack to an analysis sends nothing more. When tagging, Audial's servers look up the track's title and artist in a public music database; that lookup gets the title and artist, never the audio.
 
-## Getting started
+## Account and runs
 
-Once the plugin is listed, add it from the Claude directory. The first time you use an Audial tool, Claude asks you to sign in with your Audial account. Other ways to connect Audial to Claude are on the [Audial MCP page](https://www.audialmusic.ai/integrations/mcp-server#connect-chatgpt-claude).
-
-## Requirements
-
-- An Audial account ([sign up](https://audialmusic.ai?utm_source=github&utm_medium=readme&utm_campaign=claude-plugin)). New accounts include a few free runs; more runs need an Audial subscription. Tempo and key readings never count as a run.
+Jobs run on your [Audial](https://audialmusic.ai?utm_source=github&utm_medium=readme&utm_campaign=claude-plugin) account. New accounts include a few free runs; more runs need an Audial subscription. Tempo and key readings never count as a run.
 
 ## What it adds
 
@@ -26,8 +22,6 @@ Once the plugin is listed, add it from the Claude directory. The first time you 
 ## Your files
 
 Attach the file to the chat; Claude sends it to Audial for you. Where you can't attach one, give the direct web address of the audio file instead. Files up to 100 MB: WAV, MP3, AIFF, FLAC, M4A, OGG or AAC audio, and MIDI.
-
-Since version 0.6.0 this plugin connects to Audial's hosted server, so after updating from an earlier version you sign in once with your Audial account.
 
 ---
 
