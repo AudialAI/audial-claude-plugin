@@ -8,7 +8,7 @@
     {
       "name": "audial",
       "source": "./",
-      "description": "Audial audio tools as MCP tools"
+      "description": "Audial's hosted audio tools in Claude"
     }
   ]
 }
