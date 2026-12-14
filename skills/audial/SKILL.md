@@ -1,6 +1,6 @@
 ---
 name: audial
-description: Use when the user wants to split stems, find a song's tempo, key, sections, audio features, tags or lyrics, find a loop's tempo and bars, master a mix, make a sample pack, convert audio to MIDI, or turn a one-shot into a Vital or Serum 2 synth preset. Routes each request to the right Audial tool and explains results.
+description: Use when the user wants to remove or isolate the vocals in a song (an acapella or an instrumental), split it into stems, find a song's BPM, key, sections, audio features, tags or lyrics, find a loop's tempo and bars, master a mix to a reference track, make a sample pack, convert audio to MIDI, or turn a one-shot into a Vital or Serum 2 synth preset. Routes each request to the right Audial tool and explains results.
 ---
 
 # Audial tools

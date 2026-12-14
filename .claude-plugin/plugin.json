@@ -1,8 +1,8 @@
 {
   "name": "audial",
   "displayName": "Audial",
-  "version": "0.6.9",
-  "description": "Stem splitting, song analysis with tags and timed lyrics, mastering, audio-to-MIDI, sample packs, and resynthesis to Vital or Serum 2 presets, run on Audial's servers.",
+  "version": "0.7.0",
+  "description": "Audio tools for music producers: split a song into vocals, drums, bass and other stems, find its BPM, key and sections, get timed lyrics and tags, master a mix to a reference track, convert audio to MIDI, make sample packs, and turn a one-shot into a Vital or Serum 2 preset.",
   "icon": ".claude-plugin/icon.png",
   "author": {
     "name": "Audial",
@@ -19,7 +19,15 @@
     "audio",
     "music",
     "stems",
+    "vocals",
+    "bpm",
+    "key",
+    "lyrics",
     "mastering",
-    "midi"
+    "midi",
+    "sample-pack",
+    "serum",
+    "vital",
+    "producer"
   ]
 }
