@@ -3,7 +3,7 @@
   "owner": {
     "name": "Audial"
   },
-  "description": "Audial's hosted audio tools in Claude: stem splitting, song analysis with tags and timed lyrics, mastering, audio-to-MIDI, sample packs, and resynthesis to Vital or Serum 2 presets.",
+  "description": "Audial's hosted audio tools in Claude: stem splitting, song analysis with tags and timed lyrics, mastering, audio-to-MIDI, sample packs, resynthesis to Vital or Serum 2 presets, and two-song mashups.",
   "plugins": [
     {
       "name": "audial",
