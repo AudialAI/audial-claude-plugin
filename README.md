@@ -1,6 +1,6 @@
 # Audial
 
-[Audial](https://www.audialmusic.ai) runs audio tools for musicians and producers on its own servers, and this plugin lets Claude use them. Claude can split a song into stems; read its tempo, key and loudness; find the sections, tempo and bars of a song or a loop of 30 s or less in about half a minute, then get audio features, tags or timed lyrics for that analysis; master a mix; make a sample pack from a finished track or a short loop; convert audio to MIDI; and turn a one-shot sample into a Vital or Serum 2 synth preset. A skill picks the right tool for each request and reports the result files.
+[Audial](https://www.audialmusic.ai) runs audio tools for musicians and producers on its own servers, and this plugin lets Claude use them. Claude can split a song into stems; read its tempo, key and loudness; find the sections, tempo and bars of a song or a loop of 30 s or less in about half a minute, then get audio features, tags or timed lyrics for that analysis; master a mix; make a sample pack from a finished track or a short loop; convert audio to MIDI; turn a one-shot sample into a Vital or Serum 2 synth preset; and mash up two songs, one song's beat under another song's vocals, with an Ableton Live project if wanted. A skill picks the right tool for each request and reports the result files.
 
 ## How it works
 

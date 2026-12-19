@@ -1,13 +1,13 @@
 ---
 name: audial
-description: Use when the user wants to remove or isolate the vocals in a song (an acapella or an instrumental), split it into stems, find a song's BPM, key, sections, audio features, tags or lyrics, find a loop's tempo and bars, master a mix to a reference track, make a sample pack, convert audio to MIDI, or turn a one-shot into a Vital or Serum 2 synth preset. Routes each request to the right Audial tool and explains results.
+description: Use when the user wants to remove or isolate the vocals in a song (an acapella or an instrumental), split it into stems, find a song's BPM, key, sections, audio features, tags or lyrics, find a loop's tempo and bars, master a mix to a reference track, make a sample pack, convert audio to MIDI, turn a one-shot into a Vital or Serum 2 synth preset, or mash up two songs (one song's beat under another song's vocals). Routes each request to the right Audial tool and explains results.
 ---
 
 # Audial tools
 
 Audial's tools run on Audial's servers. Users usually attach the audio to the chat: send
 it with `upload_file` and pass the id it returns as `file_path`. The direct web address of the
-audio file itself works as `file_path` too. Web pages and streaming pages (YouTube, Spotify,
+audio file itself works as `file_path` too (for `mashup`, as `song_a_file` and `song_b_file`). Web pages and streaming pages (YouTube, Spotify,
 SoundCloud) can't be used. Files up to 100 MB: WAV, MP3, AIFF, FLAC, M4A, OGG or AAC
 audio, and MIDI for melodies. Audial's servers can't read a path on the user's computer, so if
 the user gives one, ask them to attach the file instead.
@@ -28,6 +28,7 @@ what each one is.
 | audio → MIDI, the notes of a part | `generate_midi` | |
 | synth patch from a sample | `sound2vital` | default; one isolated sound, not a loop; free Audial Synth plugin |
 | Serum / Serum 2 preset from a sample | `sound2serum` | one isolated sound, not a loop; opens in Xfer Serum 2, no plugin needed |
+| a mashup: one song's beat under another song's vocals | `mashup` | song A (`song_a_file`) gives the beat, song B (`song_b_file`) the vocal: if it isn't clear which is which, ask. Whole songs, over 30 s and at most 10 minutes, that the user has the rights to. A few minutes; `ableton_project: true` adds an Ableton Live project. Pass on the tempo, keys and any warning in `summary` |
 | a job that was still running | `check_job` | pass the `job_id` the tool returned |
 | a sample pack or analysis that timed out | `pipeline_status` | pass the `pipeline_id` |
 | runs left this month | `usage` | |
@@ -53,7 +54,7 @@ clue), say so before running it and suggest trimming it to one note. If a result
 says the match is weak, or the user says it sounds wrong, check whether the input was a single
 sound before anything else.
 
-Every job counts as one run except `analyze`, which never counts. Each add-on on an analysis
+Every job counts as one run except `analyze`, which never counts, and `mashup`, which counts as 4 (on a new account's free runs, all of them) and nothing if it fails. Each add-on on an analysis
 (features, tags, lyrics, a sample pack) counts as one run too. On a new account's free runs, an
 analysis and everything added to it count once. A call refused before the job starts does not
 count. New accounts get a few free runs, then need an Audial subscription. If a tool

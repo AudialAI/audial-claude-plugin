@@ -1,8 +1,8 @@
 {
   "name": "audial",
   "displayName": "Audial",
-  "version": "0.7.0",
-  "description": "Audio tools for music producers: split a song into vocals, drums, bass and other stems, find its BPM, key and sections, get timed lyrics and tags, master a mix to a reference track, convert audio to MIDI, make sample packs, and turn a one-shot into a Vital or Serum 2 preset.",
+  "version": "0.8.0",
+  "description": "Audio tools for music producers: split a song into vocals, drums, bass and other stems, find its BPM, key and sections, get timed lyrics and tags, master a mix to a reference track, convert audio to MIDI, make sample packs, turn a one-shot into a Vital or Serum 2 preset, and mash up two songs (one's beat under the other's vocals).",
   "icon": ".claude-plugin/icon.png",
   "author": {
     "name": "Audial",
@@ -28,6 +28,7 @@
     "sample-pack",
     "serum",
     "vital",
+    "mashup",
     "producer"
   ]
 }
