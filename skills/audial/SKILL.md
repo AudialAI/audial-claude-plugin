@@ -47,6 +47,11 @@ Audial makes after each analysis, so right after a new one they wait a few minut
 the user is waiting. If one of them fails or times out after analysing a file, its error gives
 the new `analysis_id`: retry with that, not with the file.
 
+A track with no steady beat (a voice note, an a cappella, a drone, a rubato piano piece) still
+analyses: its `metadata.analysis` has `no_beat: true`, no sections or beat grid, and a tempo and
+key read from the audio, so call the tempo approximate. Lyrics, tags and audio features still work on
+it; a sample pack doesn't, since sample packs are cut on the beat.
+
 `sound2vital` and `sound2serum` model one isolated sound: a single note, chord stab or hit,
 ideally 1-4 seconds and dry, 20 seconds at most. A loop, melody or drum pattern gives a poor
 preset even under 20 seconds, so if the file looks like one (a tempo or "loop" in its name is a
@@ -54,7 +59,7 @@ clue), say so before running it and suggest trimming it to one note. If a result
 says the match is weak, or the user says it sounds wrong, check whether the input was a single
 sound before anything else.
 
-Every job counts as one run except `analyze`, which never counts, and `mashup`, which counts as 4 (on a new account's free runs, all of them) and nothing if it fails. Each add-on on an analysis
+Every job counts as one run except `analyze`, which never counts, and `mashup`, which counts as 4 (on a new account's free runs, all of them). A job that fails gives its run back, unless an earlier part of it was already delivered (for example a sample pack whose analysis and stems finished). Each add-on on an analysis
 (features, tags, lyrics, a sample pack) counts as one run too. On a new account's free runs, an
 analysis and everything added to it count once. A call refused before the job starts does not
 count. New accounts get a few free runs, then need an Audial subscription. If a tool
